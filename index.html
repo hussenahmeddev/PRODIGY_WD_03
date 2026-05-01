@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Classic Game, Modern Upgrade</p>
+          <h1>Tic Tac Toe</h1>
+          <p class="hero-copy">
+            Play against a simple AI, enjoy sound effects, and quickly ask
+            ChatGPT for help.
+          </p>
+        </div>
+        <button class="chatgpt-button" onclick="askChatGPT()">
+          Ask ChatGPT
+        </button>
+      </header>
+
+      <section class="panel settings-panel">
+        <div class="settings-group">
+          <label for="modeSelect">Game Mode</label>
+          <select id="modeSelect" onchange="setGameMode(this.value)">
+            <option value="human">2 Player</option>
+            <option value="single">1 Player vs AI</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <label for="playerSymbolSelect">You Play As</label>
+          <select
+            id="playerSymbolSelect"
+            onchange="setPlayerSymbol(this.value)"
+          >
+            <option value="X">X</option>
+            <option value="O">O</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <label for="difficultySelect">AI Difficulty</label>
+          <select id="difficultySelect" onchange="setDifficulty(this.value)">
+            <option value="easy">Easy</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="settings-group sound-toggle">
+          <span>Sound</span>
+          <button id="soundToggleButton" onclick="toggleSound()">Mute</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div id="board">
+          <div class="cell" onclick="makeMove(0)"></div>
+          <div class="cell" onclick="makeMove(1)"></div>
+          <div class="cell" onclick="makeMove(2)"></div>
+          <div class="cell" onclick="makeMove(3)"></div>
+          <div class="cell" onclick="makeMove(4)"></div>
+          <div class="cell" onclick="makeMove(5)"></div>
+          <div class="cell" onclick="makeMove(6)"></div>
+          <div class="cell" onclick="makeMove(7)"></div>
+          <div class="cell" onclick="makeMove(8)"></div>
+        </div>
+
+        <div class="status-row">
+          <h2 id="status">Player X's Turn</h2>
+          <button class="primary-button" onclick="resetGame()">Restart</button>
+        </div>
+      </section>
+
+      <section class="panel scoreboard-panel">
+        <div class="score-card">
+          <span class="score-title">X Wins</span>
+          <span id="scoreX" class="score-value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="score-title">O Wins</span>
+          <span id="scoreO" class="score-value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="score-title">Draws</span>
+          <span id="scoreDraw" class="score-value">0</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

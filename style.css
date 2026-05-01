@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(
+    circle at top left,
+    #7b5cf7 0%,
+    #2c0f5c 45%,
+    #0f0722 100%
+  );
+  color: #f8f8ff;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.page-shell {
+  width: min(100%, 900px);
+  display: grid;
+  gap: 18px;
+}
+
+.hero {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 28px 28px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  backdrop-filter: blur(18px);
+}
+
+.hero .eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  color: #d7c4ff;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+.hero-copy {
+  margin: 12px 0 0;
+  max-width: 540px;
+  line-height: 1.6;
+  color: #e7e3ff;
+}
+
+.chatgpt-button,
+.primary-button,
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.chatgpt-button {
+  background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+  color: white;
+  white-space: nowrap;
+}
+
+.chatgpt-button:hover,
+.primary-button:hover,
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.settings-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.settings-group {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.settings-group label {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: #dcd6ff;
+}
+
+.settings-group select,
+.settings-group button {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.sound-toggle {
+  align-content: end;
+}
+
+.game-panel {
+  display: grid;
+  gap: 22px;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8f8ff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.cell:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.cell.filled {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+#status {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #f4f7ff;
+}
+
+.scoreboard-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 16px;
+}
+
+.score-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.score-title {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  color: #c3b7ff;
+}
+
+.score-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .status-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
